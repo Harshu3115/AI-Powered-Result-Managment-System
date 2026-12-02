@@ -1,7 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:8080/api",
+    baseURL:
+        import.meta.env.VITE_API_URL ||
+        "http://localhost:8080/api",
 });
 
 // REQUEST INTERCEPTOR
@@ -11,11 +13,14 @@ api.interceptors.request.use(
 
         config.headers = config.headers || {};
 
-        if (token && token !== "null" && token !== "undefined") {
+        if (
+            token &&
+            token !== "null" &&
+            token !== "undefined"
+        ) {
             config.headers.Authorization = `Bearer ${token}`;
         } else {
             delete config.headers.Authorization;
-            console.warn("JWT token not found in sessionStorage");
         }
 
         if (config.data instanceof FormData) {

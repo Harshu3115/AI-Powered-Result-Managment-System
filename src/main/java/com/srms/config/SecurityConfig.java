@@ -1,6 +1,7 @@
 package com.srms.config;
 
 import com.srms.security.CustomUserDetailsService;
+import org.springframework.beans.factory.annotation.Value;
 import com.srms.security.jwt.JwtAuthenticationFilter;
 
 import lombok.RequiredArgsConstructor;
@@ -36,6 +37,10 @@ public class SecurityConfig {
         private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
         private final CustomUserDetailsService customUserDetailsService;
+        
+       
+        @Value("${app.frontend.url:http://localhost:5173}")
+        private String frontendUrl;
 
         // =========================================================
         // PASSWORD ENCODER
@@ -81,41 +86,63 @@ public class SecurityConfig {
         // CORS CONFIGURATION
         // =========================================================
 
-        @Bean
-        CorsConfigurationSource corsConfigurationSource() {
+     // =========================================================
+     // CORS CONFIGURATION
+     // =========================================================
 
-                CorsConfiguration configuration = new CorsConfiguration();
+     @Bean
+     CorsConfigurationSource corsConfigurationSource() {
 
-                configuration.setAllowedOrigins(
-                                Arrays.asList(
-                                                "http://localhost:5173",
-                                                "http://localhost:5174"));
+         CorsConfiguration configuration = new CorsConfiguration();
 
-                configuration.setAllowedMethods(
-                                Arrays.asList(
-                                                "GET",
-                                                "POST",
-                                                "PUT",
-                                                "DELETE",
-                                                "PATCH",
-                                                "OPTIONS"));
+         configuration.setAllowedOrigins(
+                 Arrays.asList(
+                         "http://localhost:5173",
+                         "http://localhost:5174",
+                         frontendUrl
+                 )
+         );
 
-                configuration.setAllowedHeaders(
-                                Arrays.asList(
-                                                "Authorization",
-                                                "Content-Type",
-                                                "Accept"));
+         configuration.setAllowedMethods(
+                 Arrays.asList(
+                         "GET",
+                         "POST",
+                         "PUT",
+                         "DELETE",
+                         "PATCH",
+                         "OPTIONS"
+                 )
+         );
 
-                configuration.setAllowCredentials(true);
+         configuration.setAllowedHeaders(
+                 Arrays.asList(
+                         "Authorization",
+                         "Content-Type",
+                         "Accept"
+                 )
+         );
 
-                UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+         configuration.setExposedHeaders(
+                 Arrays.asList(
+                         "Authorization",
+                         "Content-Disposition"
+                 )
+         );
 
-                source.registerCorsConfiguration(
-                                "/**",
-                                configuration);
+         configuration.setAllowCredentials(true);
 
-                return source;
-        }
+         configuration.setMaxAge(3600L);
+
+         UrlBasedCorsConfigurationSource source =
+                 new UrlBasedCorsConfigurationSource();
+
+         source.registerCorsConfiguration(
+                 "/**",
+                 configuration
+         );
+
+         return source;
+     }
 
         // =========================================================
         // SECURITY FILTER CHAIN
