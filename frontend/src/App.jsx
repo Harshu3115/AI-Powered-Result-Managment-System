@@ -1,22 +1,22 @@
 import { Routes, Route } from "react-router-dom";
 
 // Auth
-import Login from "./Pages/auth/Login";
-import Register from "./Pages/auth/Register";
-import TeacherRegister from "./Pages/auth/TeacherRegister";
-import AdminRegister from "./Pages/auth/AdminRegister";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import TeacherRegister from "./pages/auth/TeacherRegister";
+import AdminRegister from "./pages/auth/AdminRegister";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 // Public
 import LandingPage from "./pages/LandingPage";
-import Unauthorized from "./Pages/Unauthorized";
+import Unauthorized from "./pages/Unauthorized";
 
 // Dashboards
-import StudentDashboard from "./Pages/student/StudentDashboard";
-import TeacherDashboard from "./Pages/teacher/TeacherDashboard";
-import AdminDashboard from "./Pages/admin/AdminDashboard";
+import StudentDashboard from "./pages/student/StudentDashboard";
+import TeacherDashboard from "./pages/teacher/TeacherDashboard";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 // Protection
 import ProtectedRoute from "./components/ProtectedRoute";
