@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import api from "../../services/api";
 
 import {
 
@@ -226,7 +227,7 @@ export default function MyResults() {
 
             const response = await fetch(
 
-                `http://localhost:8080/api/student/results/${resultId}/pdf`,
+                `${api.defaults.baseURL}/student/results/${resultId}/pdf`,
 
                 {
 
@@ -296,7 +297,7 @@ export default function MyResults() {
 
             const response = await fetch(
 
-                `http://localhost:8080/api/student/results/${resultId}/pdf`,
+                `${api.defaults.baseURL}/student/results/${resultId}/pdf`,
 
                 {
 

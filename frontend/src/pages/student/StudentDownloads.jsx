@@ -11,13 +11,13 @@ import {
     FileDown,
 } from "lucide-react";
 
-import axios from "axios";
+import api from "../../services/api";
 
 import StudentSidebar from "../../components/StudentSidebar";
 import StudentTopbar from "../../components/StudentTopbar";
 import studentService from "../../services/studentService";
 
-const API_URL = "http://localhost:8080/api/student";
+const API_URL = "/student";
 
 const StudentDownloads = () => {
 
@@ -38,17 +38,6 @@ const StudentDownloads = () => {
     // =====================================================
     // AUTH CONFIG
     // =====================================================
-
-    const getAuthConfig = () => {
-
-        const token = sessionStorage.getItem("token");
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        };
-    };
 
 
     // =====================================================
@@ -263,10 +252,9 @@ const StudentDownloads = () => {
             setDownloading(true);
 
 
-            const response = await axios.get(
+            const response = await api.get(
                 `${API_URL}/results/${resultId}/pdf`,
                 {
-                    ...getAuthConfig(),
                     responseType: "blob",
                 }
             );
@@ -356,10 +344,9 @@ const StudentDownloads = () => {
             setDownloading(true);
 
 
-            const response = await axios.get(
+            const response = await api.get(
                 `${API_URL}/results/${resultId}/pdf`,
                 {
-                    ...getAuthConfig(),
                     responseType: "blob",
                 }
             );
@@ -439,10 +426,9 @@ const StudentDownloads = () => {
             setDownloading(true);
 
 
-            const response = await axios.get(
+            const response = await api.get(
                 `${API_URL}/results/${resultId}/pdf`,
                 {
-                    ...getAuthConfig(),
                     responseType: "blob",
                 }
             );
@@ -558,10 +544,9 @@ const StudentDownloads = () => {
             setDownloading(true);
 
 
-            const response = await axios.get(
+            const response = await api.get(
                 `${API_URL}/results/${resultId}/pdf`,
                 {
-                    ...getAuthConfig(),
                     responseType: "blob",
                 }
             );

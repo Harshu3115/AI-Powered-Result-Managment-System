@@ -19,9 +19,11 @@ export const connectNotificationSocket = (onNotification) => {
     stompClient = new Client({
 
         // WebSocket endpoint
-		brokerURL:
-		import.meta.env.VITE_WS_URL ||
-		"ws://localhost:8080/ws",
+        brokerURL:
+            import.meta.env.VITE_WS_URL ||
+            (import.meta.env.PROD
+                ? "wss://srms-backend-8dta.onrender.com/ws"
+                : "ws://localhost:8080/ws"),
 
         // JWT authentication
         connectHeaders: {

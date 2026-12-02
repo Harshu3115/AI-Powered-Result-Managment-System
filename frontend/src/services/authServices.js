@@ -1,51 +1,44 @@
-import axios from "axios";
+import api from "./api";
 
-const API_URL = "http://localhost:8080/api/auth";
-
-
+// LOGIN
 const login = async (data) => {
-
-    const response = await axios.post(
-        `${API_URL}/login`,
+    const response = await api.post(
+        "/auth/login",
         data
     );
 
     return response.data;
 };
 
-
+// REGISTER
 const register = async (data) => {
-
-    const response = await axios.post(
-        `${API_URL}/register`,
+    const response = await api.post(
+        "/auth/register",
         data
     );
 
     return response.data;
 };
 
-
+// FORGOT PASSWORD
 const forgotPassword = async (data) => {
-
-    const response = await axios.post(
-        `${API_URL}/forgot-password`,
+    const response = await api.post(
+        "/auth/forgot-password",
         data
     );
 
     return response.data;
 };
 
-
+// RESET PASSWORD
 const resetPassword = async (data) => {
-
-    const response = await axios.post(
-        `${API_URL}/reset-password`,
+    const response = await api.post(
+        "/auth/reset-password",
         data
     );
 
     return response.data;
 };
-
 
 const authService = {
     login,
@@ -53,6 +46,5 @@ const authService = {
     forgotPassword,
     resetPassword,
 };
-
 
 export default authService;

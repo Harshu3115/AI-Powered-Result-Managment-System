@@ -9,7 +9,8 @@ import AdminTopbar from "../../components/admin/AdminTopbar";
 const API_URL = "/admin/college-pdf-settings";
 
 const BACKEND_URL =
-    "http://localhost:8080";
+    api.defaults.baseURL.replace(/\/api\/?$/, "");
+
 
 const CollegePdfSettings = () => {
 

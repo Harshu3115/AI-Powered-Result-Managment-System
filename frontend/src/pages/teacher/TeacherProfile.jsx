@@ -22,8 +22,9 @@ import TeacherSidebar from "../../components/TeacherSidebar";
 import TeacherTopbar from "../../components/TeacherTopbar";
 import { toast } from "react-toastify";
 
+// import teacherService from "../../services/teacherService";
 import teacherService from "../../services/teacherService";
-
+import api from "../../services/api";
 
 
 const TeacherProfileSkeleton = ({
@@ -259,7 +260,10 @@ const TeacherProfile = () => {
             return image;
         }
 
-        return `http://localhost:8080${image}`;
+        const BACKEND_URL =
+            api.defaults.baseURL.replace(/\/api\/?$/, "");
+
+        return `${BACKEND_URL}/${image.replace(/^\/+/, "")}`;
     };
 
 
