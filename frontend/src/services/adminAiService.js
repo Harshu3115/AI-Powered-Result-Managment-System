@@ -1,24 +1,32 @@
-import axios from "axios";
+import api from "./api";
 
-const API_URL = "http://localhost:8080/api/student/ai";
-
+// =====================================================
+// ADMIN AI CHAT
+// =====================================================
 export const adminAiChat = async (question) => {
-    const token = sessionStorage.getItem("token");
 
-    console.log("ADMIN AI TOKEN:", token);
+    try {
+        const response = await api.post(
+            "/student/ai/admin/chat",
+            {
+                question: question,
+            }
+        );
 
-    const response = await axios.post(
-        `${API_URL}/admin/chat`,
-        {
-            question: question,
-        },
-        {
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-            },
-        }
-    );
+        console.log(
+            "ADMIN AI RESPONSE:",
+            response.data
+        );
 
-    return response.data;
+        return response.data;
+
+    } catch (error) {
+
+        console.error(
+            "ADMIN AI CHAT ERROR:",
+            error
+        );
+
+        throw error;
+    }
 };

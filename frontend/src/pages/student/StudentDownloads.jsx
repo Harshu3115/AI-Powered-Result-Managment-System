@@ -196,6 +196,25 @@ const StudentDownloads = () => {
 
     };
 
+    const getExamTypeTitle = (result) => {
+
+        const examMode = String(
+            result?.examMode || ""
+        ).trim().toUpperCase();
+
+        switch (examMode) {
+
+            case "WINTER":
+                return "Winter Examination";
+
+            case "SUMMER":
+                return "Summer Examination";
+
+            default:
+                return "Examination";
+        }
+    };
+
 
     // =====================================================
     // SELECTED RESULT

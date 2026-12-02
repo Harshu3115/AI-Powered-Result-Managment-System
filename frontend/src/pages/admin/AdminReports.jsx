@@ -57,7 +57,7 @@ const AdminReports = () => {
             setError("");
 
             const response = await api.get(
-                "/api/admin/performance"
+                "/admin/performance"
             );
 
             console.log(
@@ -73,6 +73,7 @@ const AdminReports = () => {
                     "Unable to load report."
                 );
             }
+
         } catch (err) {
             console.error(
                 "Admin Report API Error:",

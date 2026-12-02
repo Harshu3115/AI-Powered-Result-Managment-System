@@ -3,7 +3,6 @@ package com.srms.security.jwt;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -45,7 +44,7 @@ public class JwtService {
 
     // Extract Any Claim
     public <T> T extractClaim(String token,
-                              Function<Claims, T> claimsResolver) {
+            Function<Claims, T> claimsResolver) {
 
         Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);

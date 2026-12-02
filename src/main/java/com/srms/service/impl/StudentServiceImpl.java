@@ -1,14 +1,17 @@
 package com.srms.service.impl;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.srms.dto.request.StudentProfileRequest;
 import com.srms.dto.request.StudentRequest;
 import com.srms.dto.response.ApiResponse;
+import com.srms.dto.response.ProfileImageData;
 import com.srms.dto.response.StudentProfileResponse;
 import com.srms.dto.response.StudentResponse;
 import com.srms.entity.Semester;
@@ -400,6 +403,98 @@ public class StudentServiceImpl implements StudentService {
                                 .message("Password changed successfully.")
                                 .data(null)
                                 .build();
+        }
+
+        @Override
+        public ApiResponse<String> updateProfileImage(
+                        String username,
+                        MultipartFile image) {
+
+                if (image == null || image.isEmpty()) {
+                        throw new BadRequestException(
+                                        "Please select an image.");
+                }
+
+                // Allow only images
+                String contentType = image.getContentType();
+
+                if (contentType == null ||
+                                (!contentType.equals("image/jpeg")
+                                                && !contentType.equals("image/png")
+                                                && !contentType.equals("image/webp"))) {
+
+                        throw new BadRequestException(
+                                        "Only JPG, PNG and WEBP images are allowed.");
+                }
+
+                // Maximum 5 MB
+                if (image.getSize() > 5 * 1024 * 1024) {
+
+                        throw new BadRequestException(
+                                        "Profile image must be less than 5 MB.");
+                }
+
+                User user = userRepository
+                                .findByUsername(username)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                "User not found."));
+
+                Student student = studentRepository
+                                .findByUser(user)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                "Student not found."));
+
+                try {
+
+                        student.setProfileImage(
+                                        image.getBytes());
+
+                        student.setProfileImageType(
+                                        contentType);
+
+                        studentRepository.save(student);
+
+                        return ApiResponse.<String>builder()
+                                        .success(true)
+                                        .message(
+                                                        "Profile picture updated successfully.")
+                                        .data(null)
+                                        .build();
+
+                } catch (IOException e) {
+
+                        throw new BadRequestException(
+                                        "Failed to process profile image.");
+                }
+        }
+
+        @Override
+        public ProfileImageData getProfileImage(String username) {
+
+                User user = userRepository
+                                .findByUsername(username)
+                                .orElseThrow(() -> new ResourceNotFoundException("User not found."));
+
+                Student student = studentRepository
+                                .findByUser(user)
+                                .orElseThrow(() -> new ResourceNotFoundException("Student not found."));
+
+                if (student.getProfileImage() == null ||
+                                student.getProfileImage().length == 0) {
+
+                        throw new ResourceNotFoundException(
+                                        "Profile image not found.");
+                }
+
+                String contentType = student.getProfileImageType();
+
+                if (contentType == null || contentType.isBlank()) {
+                        contentType = "image/jpeg";
+                }
+
+                return new ProfileImageData(
+                                student.getProfileImage(),
+                                contentType);
         }
 
 }

@@ -1,0 +1,14 @@
+target/
+.git/
+.github/
+.settings/
+.project
+.classpath
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+*.sql
+*.zip
+*.bak

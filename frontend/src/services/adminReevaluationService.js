@@ -1,34 +1,29 @@
 import api from "./api";
 
-const adminReevaluationService = {
+const adminRecheckingService = {
 
     // =====================================================
-    // GET ALL REEVALUATION REQUESTS
+    // GET ALL RECHECKING REQUESTS
     // =====================================================
-
     getAllRequests: async () => {
-
         const response = await api.get(
-            "/api/admin/reevaluation"
+            "/admin/rechecking"
         );
 
         console.log(
-            "ADMIN REEVALUATION API:",
+            "ADMIN RECHECKING API:",
             response.data
         );
 
         return response.data;
     },
 
-
     // =====================================================
-    // GET REQUEST BY ID
+    // GET RECHECKING REQUEST BY ID
     // =====================================================
-
     getRequestById: async (id) => {
-
         const response = await api.get(
-            `/api/admin/reevaluation/${id}`
+            `/admin/rechecking/${id}`
         );
 
         return response.data;
@@ -36,4 +31,4 @@ const adminReevaluationService = {
 
 };
 
-export default adminReevaluationService;
+export default adminRecheckingService;

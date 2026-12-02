@@ -698,6 +698,7 @@ const AdminStudents = () => {
                                     bg-slate-50
                                     border-b
                                     border-slate-200
+                                    text-center
                                 ">
 
                                     <tr>
@@ -790,7 +791,7 @@ const AdminStudents = () => {
     tracking-wider
     text-slate-500
 
-                                            text-right
+                                            text-center
                                         " colSpan={3}>
                                             Actions
                                         </th>

@@ -24,6 +24,31 @@ const updateProfile = async (profileData) => {
     return response.data;
 };
 
+
+const updateProfileImage = async (imageFile) => {
+    const formData = new FormData();
+
+    formData.append("image", imageFile);
+
+    const response = await api.post(
+        `${API_URL}/profile/image`,
+        formData
+    );
+
+    return response.data;
+};
+
+const getProfileImage = async () => {
+    const response = await api.get(
+        `${API_URL}/profile/image`,
+        {
+            responseType: "blob"
+        }
+    );
+
+    return response.data;
+};
+
 // =========================================================
 // STUDENT RESULTS
 // =========================================================
@@ -196,6 +221,8 @@ export default {
     // Profile
     getProfile,
     updateProfile,
+    updateProfileImage,
+    getProfileImage,
 
     // Results
     getResults,

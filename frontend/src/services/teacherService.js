@@ -1,4 +1,3 @@
-import axios from "axios";
 import api from "./api";
 
 const teacherService = {
@@ -6,12 +5,10 @@ const teacherService = {
     // ==========================================
     // DASHBOARD
     // ==========================================
-
     getDashboard: async () => {
         const response = await api.get(
-            "/api/teacher/dashboard"
+            "/teacher/dashboard"
         );
-
         return response.data;
     },
 
@@ -19,48 +16,42 @@ const teacherService = {
     // ==========================================
     // NOTIFICATIONS
     // ==========================================
-
     getNotifications: async () => {
         const response = await api.get(
-            "/api/notifications"
+            "/notifications"
         );
-
         return response.data;
     },
 
     getUnreadNotificationCount: async () => {
         const response = await api.get(
-            "/api/notifications/unread-count"
+            "/notifications/unread-count"
         );
-
         return response.data;
     },
 
     markNotificationAsRead: async (id) => {
         const response = await api.put(
-            `/api/notifications/${id}/read`
+            `/notifications/${id}/read`
         );
-
         return response.data;
     },
 
     markAllNotificationsAsRead: async () => {
         const response = await api.put(
-            "/api/notifications/read-all"
+            "/notifications/read-all"
         );
-
         return response.data;
     },
+
 
     // ==========================================
     // SUBJECTS
     // ==========================================
-
     getSubjects: async () => {
         const response = await api.get(
-            "/api/teacher/subjects"
+            "/teacher/subjects"
         );
-
         return response.data;
     },
 
@@ -68,12 +59,10 @@ const teacherService = {
     // ==========================================
     // STUDENTS
     // ==========================================
-
     getStudents: async () => {
         const response = await api.get(
-            "/api/teacher/students"
+            "/teacher/students"
         );
-
         return response.data;
     },
 
@@ -81,12 +70,10 @@ const teacherService = {
     // ==========================================
     // SUBJECT PERFORMANCE
     // ==========================================
-
     getSubjectPerformance: async () => {
         const response = await api.get(
-            "/api/teacher/subject-performance"
+            "/teacher/subject-performance"
         );
-
         return response.data;
     },
 
@@ -94,12 +81,10 @@ const teacherService = {
     // ==========================================
     // RESULTS
     // ==========================================
-
     getResults: async () => {
         const response = await api.get(
-            "/api/teacher/results"
+            "/teacher/results"
         );
-
         return response.data;
     },
 
@@ -107,13 +92,11 @@ const teacherService = {
     // ==========================================
     // SAVE / UPDATE RESULTS
     // ==========================================
-
     saveResults: async (results) => {
         const response = await api.post(
-            "/api/teacher/marks/bulk",
+            "/teacher/marks/bulk",
             results
         );
-
         return response.data;
     },
 
@@ -121,10 +104,9 @@ const teacherService = {
     // ==========================================
     // TEACHER RECHECKING
     // ==========================================
-
     getRecheckingRequests: async () => {
         const response = await api.get(
-            "/api/teacher/rechecking"
+            "/teacher/rechecking"
         );
 
         console.log(
@@ -135,17 +117,9 @@ const teacherService = {
         return response.data;
     },
 
-
-    // ==========================================
-    // REVIEW RECHECKING
-    // ==========================================
-
-    reviewRecheckingRequest: async (
-        id,
-        approved
-    ) => {
+    reviewRecheckingRequest: async (id, approved) => {
         const response = await api.put(
-            `/api/teacher/rechecking/${id}/review`,
+            `/teacher/rechecking/${id}/review`,
             {
                 approved: approved
             }
@@ -159,17 +133,12 @@ const teacherService = {
         return response.data;
     },
 
-
-    // ==========================================
-    // COMPLETE RECHECKING
-    // ==========================================
-
     completeRechecking: async (
         recheckingSubjectId,
         data
     ) => {
         const response = await api.put(
-            `/api/teacher/rechecking/${recheckingSubjectId}/complete`,
+            `/teacher/rechecking/${recheckingSubjectId}/complete`,
             data
         );
 
@@ -183,7 +152,7 @@ const teacherService = {
 
     deleteRecheckingRequest: async (id) => {
         const response = await api.delete(
-            `/api/teacher/rechecking/${id}`
+            `/teacher/rechecking/${id}`
         );
 
         console.log(
@@ -195,13 +164,12 @@ const teacherService = {
     },
 
 
-    // =========================================================
+    // ==========================================
     // REEVALUATION
-    // =========================================================
-
+    // ==========================================
     getReevaluationRequests: async () => {
         const response = await api.get(
-            "/api/teacher/reevaluation"
+            "/teacher/reevaluation"
         );
 
         return response.data;
@@ -209,7 +177,7 @@ const teacherService = {
 
     reviewReevaluation: async (id, reviewResult) => {
         const response = await api.put(
-            `/api/teacher/reevaluation/${id}/review`,
+            `/teacher/reevaluation/${id}/review`,
             null,
             {
                 params: {
@@ -236,7 +204,6 @@ const teacherService = {
             reviewResult
         };
 
-        // Send newMarks only when marks are increased
         if (
             reviewResult === "MARKS_INCREASED" &&
             newMarks !== null &&
@@ -246,7 +213,7 @@ const teacherService = {
         }
 
         const response = await api.put(
-            `/api/teacher/reevaluation/${id}/complete`,
+            `/teacher/reevaluation/${id}/complete`,
             null,
             {
                 params
@@ -258,25 +225,33 @@ const teacherService = {
 
     deleteReevaluationRequest: async (id) => {
         const response = await api.delete(
-            `/api/teacher/reevaluation/${id}`
+            `/teacher/reevaluation/${id}`
         );
 
         return response.data;
     },
 
 
+    // ==========================================
+    // TEACHER AI
+    // ==========================================
     teacherAIChat: async (question) => {
         try {
             const response = await api.post(
-                "/api/teacher/ai/chat",
+                "/teacher/ai/chat",
                 {
                     question: question
                 }
             );
 
             return response.data;
+
         } catch (error) {
-            console.error("Teacher AI Chat Error:", error);
+            console.error(
+                "Teacher AI Chat Error:",
+                error
+            );
+
             throw error;
         }
     },
@@ -284,15 +259,20 @@ const teacherService = {
     teacherAIInsights: async (question) => {
         try {
             const response = await api.post(
-                "/api/teacher/ai/insights",
+                "/teacher/ai/insights",
                 {
                     question: question
                 }
             );
 
             return response.data;
+
         } catch (error) {
-            console.error("Teacher AI Insights Error:", error);
+            console.error(
+                "Teacher AI Insights Error:",
+                error
+            );
+
             throw error;
         }
     },
@@ -301,11 +281,9 @@ const teacherService = {
     // ==========================================
     // PROFILE
     // ==========================================
-
     getProfile: async () => {
-
         const response = await api.get(
-            "/api/teacher/profile"
+            "/teacher/profile"
         );
 
         return response.data;
@@ -322,22 +300,33 @@ const teacherService = {
         experience,
         profileImage
     ) => {
+
         const formData = new FormData();
 
         formData.append("firstName", firstName);
         formData.append("lastName", lastName);
         formData.append("email", email);
         formData.append("mobile", mobile);
+
         formData.append(
             "experience",
             experience || ""
         );
 
-        // ✅ IMPORTANT
-        formData.append("department", department || "");
+        formData.append(
+            "department",
+            department || ""
+        );
 
-        formData.append("qualification", qualification);
-        formData.append("designation", designation);
+        formData.append(
+            "qualification",
+            qualification
+        );
+
+        formData.append(
+            "designation",
+            designation
+        );
 
         if (profileImage instanceof File) {
             formData.append(
@@ -347,13 +336,14 @@ const teacherService = {
         }
 
         try {
+
             console.log(
                 "Department being sent:",
                 department
             );
 
             const response = await api.put(
-                "/api/teacher/profile",
+                "/teacher/profile",
                 formData
             );
 
@@ -365,6 +355,7 @@ const teacherService = {
             return response.data;
 
         } catch (error) {
+
             console.error(
                 "Update Teacher Profile API Error:",
                 error.response?.data || error
@@ -372,8 +363,7 @@ const teacherService = {
 
             throw error;
         }
-    },
-
+    }
 };
 
 export default teacherService;

@@ -109,8 +109,10 @@ function App() {
           }
         >
           <Route
-            path="/student/dashboard"
-            element={<StudentDashboard />}
+            path="/u/:username"
+            element={
+              <StudentDashboard />
+            }
           />
 
           <Route
@@ -154,7 +156,7 @@ function App() {
           />
 
           <Route
-            path="/student/profile"
+            path="/student/profile/u/:username"
             element={<StudentProfile />}
           />
         </Route>

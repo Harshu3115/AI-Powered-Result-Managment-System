@@ -1,7 +1,7 @@
-package com.srms.enums;
+    package com.srms.enums;
 
-public enum ReevaluationResult {
+    public enum ReevaluationResult {
 
-    MARKS_INCREASED,
-    NO_CHANGE
-}
+        MARKS_INCREASED,
+        NO_CHANGE
+    }

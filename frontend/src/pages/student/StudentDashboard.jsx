@@ -39,7 +39,7 @@ import {
 import StudentSidebar from "../../components/StudentSidebar";
 import StudentTopbar from "../../components/StudentTopbar";
 import studentService from "../../services/studentService";
-
+import { motion, AnimatePresence } from "motion/react";
 
 
 
@@ -60,6 +60,37 @@ const gradeClasses = {
 // ---------------------------------------------------------------------------
 // Small building blocks
 // ---------------------------------------------------------------------------
+
+const easeSmooth = [0.22, 1, 0.36, 1];
+
+const fadeUp = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.65, ease: easeSmooth },
+    },
+};
+
+const staggerContainer = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.1,
+            delayChildren: 0.08,
+        },
+    },
+};
+
+const cardAnimation = {
+    hidden: { opacity: 0, y: 22, scale: 0.98 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.55, ease: easeSmooth },
+    },
+};
 
 function StatCard({ label, value, unit, sub, subClass, icon: Icon, iconBg, iconColor }) {
     return (
@@ -822,8 +853,8 @@ export default function StudentDashboard() {
                 transition-all
                 duration-300
                 ${sidebarCollapsed
-                        ? "lg:ml-10"
-                        : "lg:ml-70"
+                        ? "lg:ml-20"
+                        : "lg:ml-72"
                     }
             `}
             >
@@ -852,7 +883,12 @@ export default function StudentDashboard() {
                 "
                 >
 
-                    <div className="mx-auto w-full max-w-[1600px] min-w-0 space-y-6">
+                    <motion.div
+                        variants={staggerContainer}
+                        initial="hidden"
+                        animate="visible"
+                        className="mx-auto w-full max-w-[1600px] min-w-0 space-y-6"
+                    >
 
                         {/* YOUR EXISTING CONTENT */}
 
@@ -967,7 +1003,7 @@ export default function StudentDashboard() {
 
                         </div>
 
-                    </div>
+                    </motion.div>
 
                 </main>
 

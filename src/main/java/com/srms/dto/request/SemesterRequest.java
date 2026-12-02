@@ -5,7 +5,7 @@ import com.srms.enums.ExamMode;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import com.srms.enums.ExamMode;
+
 import lombok.*;
 
 @Getter

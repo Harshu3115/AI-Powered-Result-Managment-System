@@ -1,36 +1,23 @@
-import axios from "axios";
+import api from "./api";
 
-const API_URL = "http://localhost:8080/api/admin/profile";
-
-const getAuthHeaders = () => {
-    const token = sessionStorage.getItem("token");
-
-    return {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-    };
-};
-
+// =====================================================
+// GET ADMIN PROFILE
+// =====================================================
 export const getAdminProfile = async () => {
-
-    const response = await axios.get(
-        API_URL,
-        {
-            headers: getAuthHeaders(),
-        }
+    const response = await api.get(
+        "/admin/profile"
     );
 
     return response.data;
 };
 
+// =====================================================
+// UPDATE ADMIN PROFILE
+// =====================================================
 export const updateAdminProfile = async (profileData) => {
-
-    const response = await axios.put(
-        API_URL,
-        profileData,
-        {
-            headers: getAuthHeaders(),
-        }
+    const response = await api.put(
+        "/admin/profile",
+        profileData
     );
 
     return response.data;

@@ -1,26 +1,61 @@
-# Java
+# =========================
+# Java / Maven
+# =========================
 target/
 *.class
 
+# =========================
 # Frontend
+# =========================
 frontend/node_modules/
 frontend/dist/
 node_modules/
+dist/
 
-# Environment
+# =========================
+# Environment Variables
+# =========================
 .env
 .env.*
 !.env.example
 
+# =========================
+# Local Configuration
+# =========================
+application-local.properties
+application-local.yml
+
+# =========================
 # IDE
+# =========================
 .vscode/
 .idea/
 .settings/
 .classpath
 .project
+.factorypath
+*.iml
 
+# =========================
 # Uploads
+# =========================
 uploads/
 
-# Local database files
+# =========================
+# Database Backups
+# =========================
 *.session.sql
+*.sql
+*.bak
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Operating System
+# =========================
+.DS_Store
+Thumbs.db

@@ -1,7 +1,7 @@
 package com.srms.entity;
 
 import com.srms.enums.DBATUGrade;
-import com.srms.enums.Grade;
+
 import com.srms.enums.ResultStatus;
 
 import jakarta.persistence.*;

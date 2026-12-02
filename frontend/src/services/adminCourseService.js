@@ -7,7 +7,7 @@ const adminCourseService = {
     // =====================================================
     getAllCourses: async () => {
         const response = await api.get(
-            "/api/admin/courses"
+            "/admin/courses"
         );
 
         console.log("COURSE API:", response.data);
@@ -20,7 +20,7 @@ const adminCourseService = {
     // =====================================================
     getCourseById: async (id) => {
         const response = await api.get(
-            `/api/admin/courses/${id}`
+            `/admin/courses/${id}`
         );
 
         return response.data;
@@ -31,7 +31,7 @@ const adminCourseService = {
     // =====================================================
     addCourse: async (courseData) => {
         const response = await api.post(
-            "/api/admin/courses",
+            "/admin/courses",
             courseData
         );
 
@@ -43,7 +43,7 @@ const adminCourseService = {
     // =====================================================
     updateCourse: async (id, courseData) => {
         const response = await api.put(
-            `/api/admin/courses/${id}`,
+            `/admin/courses/${id}`,
             courseData
         );
 
@@ -55,7 +55,7 @@ const adminCourseService = {
     // =====================================================
     deleteCourse: async (id) => {
         const response = await api.delete(
-            `/api/admin/courses/${id}`
+            `/admin/courses/${id}`
         );
 
         return response.data;

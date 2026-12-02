@@ -173,24 +173,32 @@ const Login = () => {
             // ROLE BASED NAVIGATION
             // =====================================================
 
-            if (normalizedRole === "STUDENT") {
 
-                navigate("/student/dashboard");
+            // ROLE BASED NAVIGATION
+
+            if (normalizedRole === "STUDENT") {
+                const studentUsername =
+                    user?.username ||
+                    user?.userName ||
+                    formData.username;
+
+                const slug = String(studentUsername)
+                    .trim()
+                    .toLowerCase()
+                    .replace(/\s+/g, "-");
+
+                navigate(`/u/${encodeURIComponent(slug)}`);
 
             } else if (normalizedRole === "TEACHER") {
-
                 navigate("/teacher/dashboard");
 
             } else if (normalizedRole === "ADMIN") {
-
                 navigate("/admin/dashboard");
 
             } else {
-
-                toast.error(
-                    "User role not found"
-                );
+                toast.error("User role not found");
             }
+
 
         } catch (err) {
 

@@ -1,11 +1,6 @@
 package com.srms.service;
 
 import java.util.List;
-import org.springframework.mail.javamail.MimeMessageHelper;
-import org.thymeleaf.context.Context;
-import org.thymeleaf.spring6.SpringTemplateEngine;
-
-import jakarta.mail.internet.MimeMessage;
 
 public interface EmailService {
 

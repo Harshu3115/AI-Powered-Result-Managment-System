@@ -5,10 +5,9 @@ const adminRecheckingService = {
     // =====================================================
     // GET ALL RECHECKING REQUESTS
     // =====================================================
-
     getAllRequests: async () => {
         const response = await api.get(
-            "/api/admin/rechecking"
+            "/admin/rechecking"
         );
 
         console.log(
@@ -19,14 +18,12 @@ const adminRecheckingService = {
         return response.data;
     },
 
-
     // =====================================================
     // GET RECHECKING REQUEST BY ID
     // =====================================================
-
     getRequestById: async (id) => {
         const response = await api.get(
-            `/api/admin/rechecking/${id}`
+            `/admin/rechecking/${id}`
         );
 
         return response.data;

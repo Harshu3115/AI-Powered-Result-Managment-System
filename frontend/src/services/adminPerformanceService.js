@@ -3,9 +3,8 @@ import api from "./api";
 const adminPerformanceService = {
 
     getPerformance: async () => {
-
         const response = await api.get(
-            "/api/admin/performance"
+            "/admin/performance"
         );
 
         console.log(

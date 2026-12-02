@@ -2,56 +2,95 @@ import { Client } from "@stomp/stompjs";
 
 let stompClient = null;
 
-export const connectNotificationSocket = (
-    onNotification
-) => {
+// =====================================================
+// CONNECT NOTIFICATION WEBSOCKET
+// =====================================================
+export const connectNotificationSocket = (onNotification) => {
 
     const token = sessionStorage.getItem("token");
 
+    if (!token) {
+        console.warn(
+            "JWT token not found. WebSocket connection skipped."
+        );
+        return;
+    }
+
     stompClient = new Client({
 
+        // WebSocket endpoint
         brokerURL: "ws://localhost:8080/ws",
 
+        // JWT authentication
         connectHeaders: {
             Authorization: `Bearer ${token}`,
         },
 
+        // Reconnect after 5 seconds
         reconnectDelay: 5000,
 
+        // =================================================
+        // CONNECTED
+        // =================================================
         onConnect: () => {
 
-            console.log("WebSocket connected");
+            console.log(
+                "WebSocket connected successfully"
+            );
 
             stompClient.subscribe(
                 "/user/queue/notifications",
                 (message) => {
 
-                    const notification =
-                        JSON.parse(message.body);
+                    try {
 
-                    console.log(
-                        "New notification:",
-                        notification
-                    );
+                        const notification =
+                            JSON.parse(message.body);
 
-                    onNotification(notification);
+                        console.log(
+                            "New notification:",
+                            notification
+                        );
+
+                        if (onNotification) {
+                            onNotification(notification);
+                        }
+
+                    } catch (error) {
+
+                        console.error(
+                            "Failed to parse notification:",
+                            error
+                        );
+
+                    }
                 }
+            );
+
+            console.log(
+                "Subscribed to /user/queue/notifications"
             );
         },
 
+        // =================================================
+        // STOMP ERROR
+        // =================================================
         onStompError: (frame) => {
 
             console.error(
                 "STOMP error:",
-                frame.headers["message"]
+                frame.headers?.message
             );
 
             console.error(
-                "Details:",
+                "STOMP details:",
                 frame.body
             );
         },
 
+        // =================================================
+        // WEBSOCKET ERROR
+        // =================================================
         onWebSocketError: (error) => {
 
             console.error(
@@ -60,18 +99,24 @@ export const connectNotificationSocket = (
             );
         },
 
+        // =================================================
+        // WEBSOCKET CLOSE
+        // =================================================
         onWebSocketClose: () => {
 
             console.log(
                 "WebSocket disconnected"
             );
-        }
+        },
+
     });
 
     stompClient.activate();
 };
 
-
+// =====================================================
+// DISCONNECT NOTIFICATION WEBSOCKET
+// =====================================================
 export const disconnectNotificationSocket = () => {
 
     if (stompClient) {
@@ -79,5 +124,9 @@ export const disconnectNotificationSocket = () => {
         stompClient.deactivate();
 
         stompClient = null;
+
+        console.log(
+            "WebSocket connection closed"
+        );
     }
 };
