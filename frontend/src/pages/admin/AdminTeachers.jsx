@@ -110,10 +110,6 @@ const AdminTeachers = () => {
             const response =
                 await adminDepartmentService.getAllDepartments();
 
-            console.log(
-                "Admin Departments API:",
-                response
-            );
 
             const data =
                 response?.data;
@@ -173,10 +169,6 @@ const AdminTeachers = () => {
                     PAGE_SIZE
                 );
 
-            console.log(
-                "Admin Teachers API:",
-                response
-            );
 
             const pageData =
                 response?.data;

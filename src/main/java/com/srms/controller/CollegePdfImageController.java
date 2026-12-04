@@ -6,18 +6,14 @@ import com.srms.repository.CollegePdfSettingsRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.Map;
-import java.util.UUID;
+import com.srms.service.CloudinaryService;
 
 @RestController
 @RequestMapping("/api/admin/college-pdf-settings")
@@ -27,97 +23,90 @@ public class CollegePdfImageController {
 
         private final CollegePdfSettingsRepository settingsRepository;
 
-        private final Path uploadDirectory = Paths.get("uploads/college-pdf");
+        private final CloudinaryService cloudinaryService;
 
         @PostMapping("/upload-logo")
         @Transactional
         public ResponseEntity<?> uploadLogo(
-                        @RequestParam("file") MultipartFile file) throws IOException {
+                @RequestParam("file") MultipartFile file) {
 
-                String filePath = saveFile(file, "logo");
+            CollegePdfSettings settings = getSettings();
 
-                CollegePdfSettings settings = getSettings();
-                settings.setLogoPath(filePath);
+            String publicId = saveFile(file, "logos");
 
-                return ResponseEntity.ok(
-                                Map.of(
-                                                "message", "College logo uploaded successfully",
-                                                "logoPath", filePath));
+            settings.setLogoPath(publicId);
+
+            settingsRepository.save(settings);
+
+            return ResponseEntity.ok(
+                    Map.of(
+                        "message", "College logo uploaded successfully",
+                        "logoPath", publicId
+                    )
+            );
         }
 
         @PostMapping("/upload-stamp")
         @Transactional
         public ResponseEntity<?> uploadStamp(
-                        @RequestParam("file") MultipartFile file) throws IOException {
+                @RequestParam("file") MultipartFile file) {
 
-                String filePath = saveFile(file, "stamp");
+            CollegePdfSettings settings = getSettings();
 
-                CollegePdfSettings settings = getSettings();
-                settings.setStampPath(filePath);
+            String publicId = saveFile(file, "stamps");
 
-                return ResponseEntity.ok(
-                                Map.of(
-                                                "message", "College stamp uploaded successfully",
-                                                "stampPath", filePath));
+            settings.setStampPath(publicId);
+
+            settingsRepository.save(settings);
+
+            return ResponseEntity.ok(
+                    Map.of(
+                        "message", "College stamp uploaded successfully",
+                        "stampPath", publicId
+                    )
+            );
         }
 
         @PostMapping("/upload-signature")
         @Transactional
         public ResponseEntity<?> uploadSignature(
-                        @RequestParam("file") MultipartFile file) throws IOException {
+                @RequestParam("file") MultipartFile file) {
 
-                String filePath = saveFile(file, "signature");
+            CollegePdfSettings settings = getSettings();
 
-                CollegePdfSettings settings = getSettings();
-                settings.setSignaturePath(filePath);
+            String publicId = saveFile(file, "signatures");
 
-                return ResponseEntity.ok(
-                                Map.of(
-                                                "message", "Controller signature uploaded successfully",
-                                                "signaturePath", filePath));
+            settings.setSignaturePath(publicId);
+
+            settingsRepository.save(settings);
+
+            return ResponseEntity.ok(
+                    Map.of(
+                        "message", "Controller signature uploaded successfully",
+                        "signaturePath", publicId
+                    )
+            );
         }
 
         private String saveFile(
-                        MultipartFile file,
-                        String type) throws IOException {
+                MultipartFile file,
+                String folder) {
 
-                if (file == null || file.isEmpty()) {
-                        throw new IllegalArgumentException(
-                                        "Please select an image file");
-                }
+            Map<String, Object> uploadResult =
+                    cloudinaryService.uploadImage(
+                            file,
+                            "college-pdf/" + folder
+                    );
 
-                String contentType = file.getContentType();
+            Object publicId = uploadResult.get("public_id");
 
-                if (contentType == null ||
-                                !contentType.startsWith("image/")) {
+            if (!(publicId instanceof String id) || id.isBlank()) {
+                throw new IllegalStateException(
+                        "Cloudinary image upload failed."
+                );
+            }
 
-                        throw new IllegalArgumentException(
-                                        "Only image files are allowed");
-                }
-
-                Files.createDirectories(uploadDirectory);
-
-                String originalFileName = file.getOriginalFilename();
-
-                String extension = "";
-
-                if (originalFileName != null &&
-                                originalFileName.contains(".")) {
-
-                        extension = originalFileName.substring(
-                                        originalFileName.lastIndexOf("."));
-                }
-
-                String fileName = type + "-" + UUID.randomUUID() + extension;
-
-                Path targetPath = uploadDirectory.resolve(fileName);
-
-                Files.copy(
-                                file.getInputStream(),
-                                targetPath,
-                                StandardCopyOption.REPLACE_EXISTING);
-
-                return "/uploads/college-pdf/" + fileName;
+            return id;
         }
 
         private CollegePdfSettings getSettings() {

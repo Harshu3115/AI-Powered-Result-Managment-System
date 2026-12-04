@@ -95,15 +95,7 @@ const Rechecking = () => {
                 studentService.getProfile(),
             ]);
 
-            console.log(
-                "Rechecking Dashboard API:",
-                dashboardResponse
-            );
 
-            console.log(
-                "Rechecking Profile API:",
-                profileResponse
-            );
 
             // Dashboard data
             if (dashboardResponse?.success) {
@@ -283,9 +275,6 @@ const Rechecking = () => {
 
     }, [subjects, selectedSubject]);
 
-    console.log("SELECTED SUBJECT:", selectedSubject);
-    console.log("AVAILABLE SUBJECTS:", subjects);
-    console.log("SELECTED SUBJECT DATA:", selectedSubjectData);
 
 
     // =========================================================
@@ -380,16 +369,6 @@ const Rechecking = () => {
             setSubmitting(true);
 
 
-            console.log(
-                "RECHECKING PAYLOAD:",
-                {
-                    examType: "REGULAR",
-                    resultSubjectIds: [
-                        resultSubjectId
-                    ],
-                    reason: reason.trim(),
-                }
-            );
 
 
             const response =
@@ -407,10 +386,6 @@ const Rechecking = () => {
                 });
 
 
-            console.log(
-                "Rechecking Submit Response:",
-                response
-            );
 
 
             if (response?.success) {
@@ -481,10 +456,6 @@ const Rechecking = () => {
             const response =
                 await studentService.getRecheckingRequests();
 
-            console.log(
-                "Rechecking Requests API:",
-                response
-            );
 
 
             if (response?.success) {
@@ -523,10 +494,6 @@ const Rechecking = () => {
 
             const notification = event.detail;
 
-            console.log(
-                "Rechecking page received notification:",
-                notification
-            );
 
             // Refresh rechecking status
             if (
@@ -649,10 +616,6 @@ const Rechecking = () => {
                     selectedCancelRequest.id
                 );
 
-            console.log(
-                "Cancel Rechecking Response:",
-                response
-            );
 
             if (response?.success) {
 
@@ -1038,7 +1001,6 @@ const Rechecking = () => {
                                             onChange={(e) => {
                                                 const value = e.target.value;
 
-                                                console.log("SUBJECT SELECTED:", value);
 
                                                 setSelectedSubject(value);
                                             }}

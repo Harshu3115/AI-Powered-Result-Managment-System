@@ -255,20 +255,12 @@ const TeacherRegister = () => {
             };
 
 
-            console.log(
-                "Teacher Registration Request:",
-                requestData
-            );
 
 
             const response =
                 await authService.register(requestData);
 
 
-            console.log(
-                "Teacher Registration Response:",
-                response
-            );
 
 
             // =================================================

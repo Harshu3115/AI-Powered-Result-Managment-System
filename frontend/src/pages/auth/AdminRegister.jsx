@@ -124,18 +124,10 @@ const AdminRegister = () => {
                 role: "ADMIN",
             };
 
-            console.log(
-                "Admin Registration Request:",
-                requestData
-            );
 
             const response =
                 await authService.register(requestData);
 
-            console.log(
-                "Admin Registration Response:",
-                response
-            );
 
 
             // Backend error

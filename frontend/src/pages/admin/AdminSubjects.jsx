@@ -103,20 +103,8 @@ const AdminSubjects = () => {
                 adminSemesterService.getAllSemesters(),
             ]);
 
-            console.log(
-                "SUBJECT API:",
-                subjectResponse
-            );
 
-            console.log(
-                "DEPARTMENT API:",
-                departmentResponse
-            );
 
-            console.log(
-                "SEMESTER API:",
-                semesterResponse
-            );
 
             setSubjects(
                 subjectResponse?.data || []

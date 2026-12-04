@@ -132,10 +132,6 @@ const ResetPassword = () => {
             };
 
 
-            console.log(
-                "Reset Password Request:",
-                requestData
-            );
 
 
             const response =
@@ -144,10 +140,6 @@ const ResetPassword = () => {
                 );
 
 
-            console.log(
-                "Reset Password Response:",
-                response
-            );
 
 
             // Backend error

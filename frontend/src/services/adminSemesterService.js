@@ -10,10 +10,6 @@ const adminSemesterService = {
             "/admin/semesters"
         );
 
-        console.log(
-            "SEMESTER API:",
-            response.data
-        );
 
         return response.data;
     },

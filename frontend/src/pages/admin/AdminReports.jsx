@@ -60,10 +60,6 @@ const AdminReports = () => {
                 "/admin/performance"
             );
 
-            console.log(
-                "Admin Performance / Report API:",
-                response.data
-            );
 
             if (response.data?.success) {
                 setReportData(response.data.data);

@@ -235,10 +235,6 @@ const StudentProfile = () => {
                 await studentService.getProfile();
 
 
-            console.log(
-                "Student Profile API:",
-                response
-            );
 
 
             if (response?.success) {
@@ -283,7 +279,6 @@ const StudentProfile = () => {
             setProfileImage(imageUrl);
 
         } catch (err) {
-            console.log("No profile image found.");
             setProfileImage(null);
         }
     };
@@ -393,10 +388,6 @@ const StudentProfile = () => {
             const response =
                 await studentService.updateProfile(formData);
 
-            console.log(
-                "Update Profile API:",
-                response
-            );
 
             if (response?.success) {
 

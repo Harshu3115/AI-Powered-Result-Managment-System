@@ -64,10 +64,6 @@ const TeacherAI = () => {
             const response =
                 await teacherService.getDashboard();
 
-            console.log(
-                "Teacher AI Dashboard Response:",
-                response
-            );
 
             if (response?.success) {
 
@@ -152,10 +148,6 @@ const TeacherAI = () => {
 
         try {
 
-            console.log(
-                "Teacher AI Question:",
-                text
-            );
 
 
             // -------------------------------------------------
@@ -166,10 +158,6 @@ const TeacherAI = () => {
                 await teacherService.teacherAIChat(text);
 
 
-            console.log(
-                "Teacher AI Response:",
-                response
-            );
 
 
             if (!response?.success) {

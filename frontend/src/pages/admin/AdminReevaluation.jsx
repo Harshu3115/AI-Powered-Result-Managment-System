@@ -82,10 +82,6 @@ const AdminReevaluation = () => {
             const response =
                 await adminReevaluationService.getAllRequests();
 
-            console.log(
-                "ADMIN REEVALUATION RESPONSE:",
-                response
-            );
 
             const data =
                 Array.isArray(response?.data)

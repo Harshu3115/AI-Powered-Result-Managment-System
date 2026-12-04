@@ -7,10 +7,6 @@ const adminPerformanceService = {
             "/admin/performance"
         );
 
-        console.log(
-            "Admin Performance API:",
-            response.data
-        );
 
         return response.data;
     }

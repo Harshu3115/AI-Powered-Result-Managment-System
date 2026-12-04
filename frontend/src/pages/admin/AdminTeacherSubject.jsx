@@ -252,31 +252,11 @@ const AdminTeacherSubject = () => {
             setAssignments(enrichedAssignments);
 
 
-            console.log(
-                "ENRICHED ASSIGNMENTS:",
-                enrichedAssignments
-            );
-
-            console.log(
-                "SUBJECT DATA:",
-                subjectData
-            );
 
 
-            console.log(
-                "Teachers:",
-                teacherData
-            );
 
-            console.log(
-                "Subjects:",
-                subjectData
-            );
 
-            console.log(
-                "Assignments:",
-                assignmentData
-            );
+
 
         } catch (err) {
 

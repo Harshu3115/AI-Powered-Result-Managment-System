@@ -168,33 +168,12 @@ const PerformanceAnalysis = () => {
 
 
 
-            console.log(
-
-                "Performance Analysis API:",
-
-                performanceResponse
-
-            );
 
 
 
-            console.log(
-
-                "Performance Dashboard API:",
-
-                dashboardResponse
-
-            );
 
 
 
-            console.log(
-
-                "Performance Profile API:",
-
-                profileResponse
-
-            );
 
 
 

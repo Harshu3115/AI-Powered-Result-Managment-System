@@ -103,10 +103,6 @@ function Fabmyy() {
             const response =
                 await fabmyyService.chat(question);
 
-            console.log(
-                "Fabmyy Response:",
-                response
-            );
 
             const answer =
                 response?.data?.answer ||

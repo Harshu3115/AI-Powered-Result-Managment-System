@@ -36,10 +36,6 @@ export default function TeacherResults() {
             const response =
                 await teacherService.getDashboard();
 
-            console.log(
-                "Teacher Dashboard Response:",
-                response
-            );
 
             setDashboardData(
                 response?.data || null
@@ -65,10 +61,6 @@ export default function TeacherResults() {
             const response =
                 await teacherService.getResults();
 
-            console.log(
-                "Teacher Results API:",
-                response
-            );
 
             const data = response?.data || [];
 

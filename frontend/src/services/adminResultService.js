@@ -10,10 +10,6 @@ const adminResultService = {
             "/admin/results"
         );
 
-        console.log(
-            "RESULT API:",
-            response.data
-        );
 
         return response.data;
     },

@@ -10,7 +10,6 @@ const adminCourseService = {
             "/admin/courses"
         );
 
-        console.log("COURSE API:", response.data);
 
         return response.data;
     },

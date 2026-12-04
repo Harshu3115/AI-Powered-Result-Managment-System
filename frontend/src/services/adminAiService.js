@@ -13,10 +13,6 @@ export const adminAiChat = async (question) => {
             }
         );
 
-        console.log(
-            "ADMIN AI RESPONSE:",
-            response.data
-        );
 
         return response.data;
 

@@ -57,15 +57,7 @@ const AIAssistant = () => {
                 studentService.getProfile(),
             ]);
 
-            console.log(
-                "AI Assistant Dashboard API:",
-                dashboardResponse
-            );
 
-            console.log(
-                "AI Assistant Profile API:",
-                profileResponse
-            );
 
             // Dashboard data
             if (dashboardResponse?.success) {
@@ -147,10 +139,6 @@ const AIAssistant = () => {
 
         try {
 
-            console.log(
-                "AI Question:",
-                trimmedQuestion
-            );
 
 
             const response =
@@ -159,10 +147,6 @@ const AIAssistant = () => {
                 );
 
 
-            console.log(
-                "AI Chat Response:",
-                response
-            );
 
 
             // =================================================

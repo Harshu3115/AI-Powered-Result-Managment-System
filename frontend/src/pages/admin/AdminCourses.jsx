@@ -91,7 +91,6 @@ const AdminCourses = () => {
             const response =
                 await adminCourseService.getAllCourses();
 
-            console.log("COURSE API:", response);
 
             const courseList =
                 Array.isArray(response?.data)
@@ -132,10 +131,6 @@ const AdminCourses = () => {
                 await adminDepartmentService
                     .getAllDepartments();
 
-            console.log(
-                "DEPARTMENT API:",
-                response
-            );
 
             const departmentList =
                 Array.isArray(response?.data)

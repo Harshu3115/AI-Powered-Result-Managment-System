@@ -10,10 +10,6 @@ const adminTeacherSubjectService = {
             "/admin/teacher-subjects"
         );
 
-        console.log(
-            "TEACHER SUBJECT API:",
-            response.data
-        );
 
         return response.data;
     },

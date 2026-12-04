@@ -10,10 +10,6 @@ const adminSubjectService = {
             "/admin/subjects"
         );
 
-        console.log(
-            "SUBJECT API:",
-            response.data
-        );
 
         return response.data;
     },

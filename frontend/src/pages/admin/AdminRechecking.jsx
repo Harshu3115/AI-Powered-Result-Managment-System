@@ -81,10 +81,6 @@ const AdminRechecking = () => {
             const response =
                 await adminRecheckingService.getAllRequests();
 
-            console.log(
-                "ADMIN RECHECKING RESPONSE:",
-                response
-            );
 
             const data =
                 Array.isArray(response?.data)
@@ -117,10 +113,6 @@ const AdminRechecking = () => {
             const response =
                 await adminDepartmentService.getAllDepartments();
 
-            console.log(
-                "DEPARTMENT RESPONSE:",
-                response
-            );
 
             const data =
                 Array.isArray(response?.data)
@@ -150,10 +142,6 @@ const AdminRechecking = () => {
             const response =
                 await adminSemesterService.getAllSemesters();
 
-            console.log(
-                "SEMESTER RESPONSE:",
-                response
-            );
 
             const data =
                 Array.isArray(response?.data)

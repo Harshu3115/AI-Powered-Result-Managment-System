@@ -10,10 +10,6 @@ const adminRecheckingService = {
             "/admin/rechecking"
         );
 
-        console.log(
-            "ADMIN RECHECKING API:",
-            response.data
-        );
 
         return response.data;
     },

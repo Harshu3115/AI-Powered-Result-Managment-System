@@ -88,16 +88,11 @@ const StudyPlan = () => {
                     );
                 }
 
-                console.log("Study Plan Dashboard API:", dashboardResponse);
             }
 
             if (profileResponse?.success) {
                 setProfile(profileResponse.data);
 
-                console.log(
-                    "Study Plan Profile API:",
-                    profileResponse
-                );
             } else {
                 setProfile(
                     profileResponse?.data ||
@@ -117,10 +112,6 @@ const StudyPlan = () => {
                     studyPlanResponse.data
                 );
 
-                console.log(
-                    "Study Plan API:",
-                    studyPlanResponse
-                );
 
             } else {
 

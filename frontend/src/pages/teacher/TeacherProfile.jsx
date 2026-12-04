@@ -202,7 +202,6 @@ const TeacherProfile = () => {
 
             const response = await teacherService.getDashboard();
 
-            console.log("Teacher Dashboard Response:", response);
 
             if (!response?.success) {
 
@@ -299,10 +298,6 @@ const TeacherProfile = () => {
             const response =
                 await teacherService.getProfile();
 
-            console.log(
-                "Teacher Profile Response:",
-                response
-            );
 
             if (!response?.success) {
 
@@ -443,7 +438,6 @@ const TeacherProfile = () => {
         try {
             setSaving(true);
 
-            console.log("Updating teacher profile...");
 
             const response = await teacherService.updateProfile(
                 formData.firstName,
@@ -457,10 +451,6 @@ const TeacherProfile = () => {
                 selectedImage
             );
 
-            console.log(
-                "Update Profile Response:",
-                response
-            );
 
             // ==========================================
             // SUCCESS

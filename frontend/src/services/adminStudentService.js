@@ -10,7 +10,6 @@ const adminStudentService = {
             "/admin/students"
         );
 
-        console.log("STUDENT API:", response.data);
 
         return response.data;
     },

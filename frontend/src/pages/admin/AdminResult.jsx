@@ -79,9 +79,6 @@ const AdminResult = () => {
                 adminSemesterService.getAllSemesters(),
             ]);
 
-            console.log("RESULT RESPONSE:", resultResponse);
-            console.log("DEPARTMENT RESPONSE:", departmentResponse);
-            console.log("SEMESTER RESPONSE:", semesterResponse);
 
             setResults(
                 resultResponse?.data || []

@@ -57,10 +57,6 @@ const StudentReevaluation = () => {
 
             const notification = event.detail;
 
-            console.log(
-                "Reevaluation page received notification:",
-                notification
-            );
 
             if (
                 notification?.type === "REEVALUATION_COMPLETED" ||
@@ -97,10 +93,6 @@ const StudentReevaluation = () => {
             const response =
                 await studentService.getDashboard();
 
-            console.log(
-                "Student Dashboard:",
-                response
-            );
 
             if (response?.success) {
                 setDashboard(response.data);
@@ -126,14 +118,12 @@ const StudentReevaluation = () => {
 
             const response = await studentService.getResults();
 
-            console.log("Student Results API:", response);
 
             const data =
                 response?.data ||
                 response?.result ||
                 [];
 
-            console.log("Normalized Results:", data);
 
             // API returns semester-wise results.
             // We need to extract all subjects from every semester.
@@ -159,7 +149,6 @@ const StudentReevaluation = () => {
                 )
                 : [];
 
-            console.log("Normalized Subjects:", subjects);
 
             setResults(subjects);
 
@@ -192,10 +181,6 @@ const StudentReevaluation = () => {
             const response =
                 await studentService.getReevaluationRequests();
 
-            console.log(
-                "Student Reevaluation Requests:",
-                response
-            );
 
             const data =
                 response?.data || [];
@@ -394,10 +379,6 @@ const StudentReevaluation = () => {
 
             };
 
-            console.log(
-                "Submitting Reevaluation:",
-                request
-            );
 
             await studentService.submitReevaluation(
                 request

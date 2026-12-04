@@ -65,7 +65,6 @@ const TeacherSubjects = () => {
 
             const response = await teacherService.getSubjects();
 
-            console.log("Teacher Subjects Response:", response);
 
 
             if (!response?.success) {
@@ -123,10 +122,6 @@ const TeacherSubjects = () => {
         try {
             const response = await teacherService.getDashboard();
 
-            console.log(
-                "Teacher Dashboard Response:",
-                response
-            );
 
             if (response?.success) {
                 setDashboard(response.data);

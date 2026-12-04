@@ -103,10 +103,6 @@ const TeacherStudents = () => {
             const response =
                 await teacherService.getStudents();
 
-            console.log(
-                "Teacher Students API:",
-                response
-            );
 
             if (!response?.success) {
 

@@ -101,10 +101,6 @@ const TeacherReevaluation = () => {
             const response =
                 await teacherService.getReevaluationRequests();
 
-            console.log(
-                "Teacher Reevaluation Response:",
-                response
-            );
 
             if (response?.success) {
 
@@ -153,10 +149,6 @@ const TeacherReevaluation = () => {
             const response =
                 await teacherService.getDashboard();
 
-            console.log(
-                "Teacher Dashboard Response:",
-                response
-            );
 
             if (response?.success) {
 
@@ -295,10 +287,6 @@ const TeacherReevaluation = () => {
                     reviewStatus
                 );
 
-            console.log(
-                "Review Reevaluation Response:",
-                response
-            );
 
             if (response?.success) {
                 // Close Review modal
@@ -481,10 +469,6 @@ const TeacherReevaluation = () => {
                     marks
                 );
 
-            console.log(
-                "Complete Reevaluation Response:",
-                response
-            );
 
 
             if (response?.success) {

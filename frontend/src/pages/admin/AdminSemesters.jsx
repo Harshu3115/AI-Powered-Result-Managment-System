@@ -96,15 +96,7 @@ const AdminSemesters = () => {
                 adminDepartmentService.getAllDepartments(),
             ]);
 
-            console.log(
-                "Semester API:",
-                semesterResponse
-            );
 
-            console.log(
-                "Course API:",
-                courseResponse
-            );
 
             setSemesters(
                 semesterResponse?.data || []

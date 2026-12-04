@@ -54,7 +54,6 @@ const Login = () => {
 
             const response = await authService.login(formData);
 
-            console.log("Login Response:", response);
 
             // =====================================================
             // CHECK LOGIN RESPONSE
@@ -133,33 +132,11 @@ const Login = () => {
             // LOGIN DEBUG
             // =====================================================
 
-            console.log(
-                "========== LOGIN DEBUG =========="
-            );
 
-            console.log(
-                "Token:",
-                sessionStorage.getItem("token")
-            );
 
-            console.log(
-                "User:",
-                sessionStorage.getItem("user")
-            );
 
-            console.log(
-                "Role:",
-                sessionStorage.getItem("role")
-            );
 
-            console.log(
-                "Normalized Role:",
-                normalizedRole
-            );
 
-            console.log(
-                "================================="
-            );
 
             // =====================================================
             // SUCCESS

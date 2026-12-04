@@ -68,14 +68,6 @@ const ProtectedRoute = ({ allowedRoles = [] }) => {
         ""
     ).toUpperCase();
 
-    console.log(
-        "🔐 ProtectedRoute:",
-        {
-            token: !!token,
-            role,
-            allowedRoles
-        }
-    );
 
     // =====================================================
     // ROLE PROTECTION

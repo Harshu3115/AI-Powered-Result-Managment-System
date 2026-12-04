@@ -52,10 +52,6 @@ const TeacherRechecking = () => {
             const response =
                 await teacherService.getRecheckingRequests();
 
-            console.log(
-                "Teacher Rechecking Response:",
-                response
-            );
 
             if (response?.success) {
                 setRecheckingRequests(
@@ -122,7 +118,6 @@ const TeacherRechecking = () => {
 
             const response = await teacherService.getDashboard();
 
-            console.log("Teacher Dashboard Response:", response);
 
             if (!response?.success) {
 
@@ -240,10 +235,6 @@ const TeacherRechecking = () => {
                     approved
                 );
 
-            console.log(
-                "Review Response:",
-                response
-            );
 
             if (response?.success) {
 
@@ -352,10 +343,6 @@ const TeacherRechecking = () => {
                     }
                 );
 
-            console.log(
-                "Complete Rechecking Response:",
-                response
-            );
 
             if (response?.success) {
                 toast.success(

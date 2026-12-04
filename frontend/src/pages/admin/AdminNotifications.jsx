@@ -45,10 +45,6 @@ const AdminNotifications = () => {
 
             const response = await getAdminNotifications();
 
-            console.log(
-                "Admin Notifications API:",
-                response
-            );
 
             if (response?.success) {
 

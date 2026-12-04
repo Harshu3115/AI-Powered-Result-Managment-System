@@ -88,7 +88,6 @@ const AdminAi = () => {
         try {
             const response = await adminAiChat(question);
 
-            console.log("Admin AI Response:", response);
 
             const answer =
                 response?.data?.answer ||

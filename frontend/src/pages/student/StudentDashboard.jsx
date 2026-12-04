@@ -243,14 +243,12 @@ function AIAssistant({ dashboardData, backlogs }) {
             return;
         }
 
-        console.log("Sending AI question:", question);
 
         try {
             setChatLoading(true);
 
             const response = await studentService.chat(question);
 
-            console.log("AI Chat Response:", response);
 
             if (response?.success) {
                 const aiMessage =
@@ -682,10 +680,6 @@ export default function StudentDashboard() {
             const response =
                 await studentService.getPerformanceAnalysis();
 
-            console.log(
-                "Performance API:",
-                response
-            );
 
             if (response?.success) {
 
@@ -712,15 +706,7 @@ export default function StudentDashboard() {
                 studentService.getProfile(),
             ]);
 
-            console.log(
-                "Student Dashboard API:",
-                JSON.stringify(dashboardResponse, null, 2)
-            );
 
-            console.log(
-                "Student Profile API:",
-                JSON.stringify(profileResponse, null, 2)
-            );
 
             if (dashboardResponse?.success) {
                 const dashboardData = dashboardResponse.data || {};

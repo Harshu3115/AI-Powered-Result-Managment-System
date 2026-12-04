@@ -199,10 +199,6 @@ const Register = () => {
             };
 
 
-            console.log(
-                "Student Registration:",
-                requestData
-            );
 
 
             const response =

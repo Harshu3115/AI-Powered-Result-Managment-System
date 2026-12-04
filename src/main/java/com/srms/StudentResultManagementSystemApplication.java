@@ -10,6 +10,4 @@ public class StudentResultManagementSystemApplication {
 		SpringApplication.run(StudentResultManagementSystemApplication.class, args);
 	}
 
-	
-
 }

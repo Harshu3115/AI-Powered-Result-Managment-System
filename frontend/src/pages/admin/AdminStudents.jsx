@@ -74,10 +74,6 @@ const AdminStudents = () => {
             const response =
                 await adminStudentService.getAllStudents();
 
-            console.log(
-                "Admin Students API:",
-                response
-            );
 
             if (response?.success) {
 
@@ -122,10 +118,6 @@ const AdminStudents = () => {
             const response =
                 await adminSemesterService.getAllSemesters();
 
-            console.log(
-                "Admin Semesters API:",
-                response
-            );
 
             if (response?.success) {
                 setSemesters(response.data || []);

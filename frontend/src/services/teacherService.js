@@ -109,10 +109,6 @@ const teacherService = {
             "/teacher/rechecking"
         );
 
-        console.log(
-            "Teacher Rechecking API:",
-            response.data
-        );
 
         return response.data;
     },
@@ -125,10 +121,6 @@ const teacherService = {
             }
         );
 
-        console.log(
-            "Review Rechecking API:",
-            response.data
-        );
 
         return response.data;
     },
@@ -142,10 +134,6 @@ const teacherService = {
             data
         );
 
-        console.log(
-            "Complete Rechecking API:",
-            response.data
-        );
 
         return response.data;
     },
@@ -155,10 +143,6 @@ const teacherService = {
             `/teacher/rechecking/${id}`
         );
 
-        console.log(
-            "Delete Rechecking API:",
-            response.data
-        );
 
         return response.data;
     },
@@ -186,10 +170,6 @@ const teacherService = {
             }
         );
 
-        console.log(
-            "Review Reevaluation API:",
-            response.data
-        );
 
         return response.data;
     },
@@ -337,20 +317,12 @@ const teacherService = {
 
         try {
 
-            console.log(
-                "Department being sent:",
-                department
-            );
 
             const response = await api.put(
                 "/teacher/profile",
                 formData
             );
 
-            console.log(
-                "Update Teacher Profile Response:",
-                response.data
-            );
 
             return response.data;
 

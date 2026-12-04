@@ -22,7 +22,7 @@ export const connectNotificationSocket = (onNotification) => {
         brokerURL:
             import.meta.env.VITE_WS_URL ||
             (import.meta.env.PROD
-                ? "wss://srms-backend-8dta.onrender.com/ws"
+                ? "wss://srms-backend-oregon.onrender.com/ws"
                 : "ws://localhost:8080/ws"),
 
         // JWT authentication
@@ -38,9 +38,6 @@ export const connectNotificationSocket = (onNotification) => {
         // =================================================
         onConnect: () => {
 
-            console.log(
-                "WebSocket connected successfully"
-            );
 
             stompClient.subscribe(
                 "/user/queue/notifications",
@@ -51,10 +48,6 @@ export const connectNotificationSocket = (onNotification) => {
                         const notification =
                             JSON.parse(message.body);
 
-                        console.log(
-                            "New notification:",
-                            notification
-                        );
 
                         if (onNotification) {
                             onNotification(notification);
@@ -71,9 +64,6 @@ export const connectNotificationSocket = (onNotification) => {
                 }
             );
 
-            console.log(
-                "Subscribed to /user/queue/notifications"
-            );
         },
 
         // =================================================
@@ -108,9 +98,6 @@ export const connectNotificationSocket = (onNotification) => {
         // =================================================
         onWebSocketClose: () => {
 
-            console.log(
-                "WebSocket disconnected"
-            );
         },
 
     });
@@ -129,8 +116,5 @@ export const disconnectNotificationSocket = () => {
 
         stompClient = null;
 
-        console.log(
-            "WebSocket connection closed"
-        );
     }
 };

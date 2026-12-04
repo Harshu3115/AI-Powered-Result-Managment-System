@@ -2,9 +2,8 @@ package com.srms.service.impl;
 
 import java.io.ByteArrayOutputStream;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import com.srms.service.CloudinaryService;
+import org.springframework.transaction.annotation.Transactional;
 
 import org.springframework.stereotype.Service;
 
@@ -47,12 +46,12 @@ public class ResultPdfServiceImpl implements ResultPdfService {
         private final UserRepository userRepository;
         private final StudentRepository studentRepository;
         private final CollegePdfSettingsRepository settingsRepository;
-        private final Path uploadDirectory = Paths.get("uploads/college-pdf");
-
+        private final CloudinaryService cloudinaryService;
         @Override
+        @Transactional(readOnly = true)
         public byte[] generateMarksheet(
-                        Long resultId,
-                        String username) {
+                Long resultId,
+                String username) {
 
                 // =========================================================
                 // FIND USER
@@ -237,10 +236,11 @@ public class ResultPdfServiceImpl implements ResultPdfService {
                                 if (settings.getLogoPath() != null
                                                 && !settings.getLogoPath().isBlank()) {
 
-                                        String logoPath = getActualImagePath(settings.getLogoPath());
+                                	byte[] logoBytes =
+                                	        getCloudinaryImage(settings.getLogoPath());
 
-                                        if (logoPath != null) {
-                                                Image logo = Image.getInstance(logoPath);
+                                	if (logoBytes != null) {
+                                	    Image logo = Image.getInstance(logoBytes);
 
                                                 logo.scaleToFit(105, 105);
 
@@ -739,10 +739,11 @@ public class ResultPdfServiceImpl implements ResultPdfService {
                                 if (settings.getStampPath() != null
                                                 && !settings.getStampPath().isBlank()) {
 
-                                        String stampPath = getActualImagePath(settings.getStampPath());
+                                	byte[] stampBytes =
+                                	        getCloudinaryImage(settings.getStampPath());
 
-                                        if (stampPath != null) {
-                                                Image collegeStamp = Image.getInstance(stampPath);
+                                	if (stampBytes != null) {
+                                	    Image collegeStamp = Image.getInstance(stampBytes);
 
                                                 collegeStamp.scaleToFit(
                                                                 settings.getStampWidth() != null
@@ -827,11 +828,11 @@ public class ResultPdfServiceImpl implements ResultPdfService {
                                 if (settings.getSignaturePath() != null
                                                 && !settings.getSignaturePath().isBlank()) {
 
-                                        String signaturePath = getActualImagePath(
-                                                        settings.getSignaturePath());
+                                	byte[] signatureBytes =
+                                	        getCloudinaryImage(settings.getSignaturePath());
 
-                                        if (signaturePath != null) {
-                                                Image signature = Image.getInstance(signaturePath);
+                                	if (signatureBytes != null) {
+                                	    Image signature = Image.getInstance(signatureBytes);
 
                                                 signature.scaleToFit(
                                                                 settings.getSignatureWidth() != null
@@ -1097,27 +1098,18 @@ public class ResultPdfServiceImpl implements ResultPdfService {
                 }
         }
 
-        private String getActualImagePath(String databasePath) {
+        private byte[] getCloudinaryImage(String publicId) {
 
-                if (databasePath == null || databasePath.isBlank()) {
-                        return null;
-                }
+            if (publicId == null || publicId.isBlank()) {
+                return null;
+            }
 
-                String fileName = Paths.get(databasePath)
-                                .getFileName()
-                                .toString();
+            // Ignore old local filesystem paths
+            if (publicId.startsWith("/uploads/")) {
+                return null;
+            }
 
-                Path actualPath = uploadDirectory.resolve(fileName);
-
-                if (!Files.exists(actualPath)) {
-                        System.out.println(
-                                        "Image file not found: "
-                                                        + actualPath.toAbsolutePath());
-
-                        return null;
-                }
-
-                return actualPath.toAbsolutePath().toString();
+            return cloudinaryService.getImage(publicId);
         }
 
 }

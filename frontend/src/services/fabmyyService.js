@@ -9,7 +9,6 @@ const fabmyyService = {
             }
         );
 
-        console.log("Fabmyy Response:", response.data);
 
         return response.data;
     }

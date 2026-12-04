@@ -69,20 +69,8 @@ const StudentDownloads = () => {
             ]);
 
 
-            console.log(
-                "Student Results API:",
-                resultsResponse
-            );
 
-            console.log(
-                "Student Profile API:",
-                profileResponse
-            );
 
-            console.log(
-                "Student Dashboard API:",
-                dashboardResponse
-            );
 
 
             // =================================================

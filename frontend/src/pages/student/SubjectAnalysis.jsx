@@ -89,10 +89,6 @@ const SubjectAnalysis = () => {
                 const dashboard =
                     dashboardResponse.data;
 
-                console.log(
-                    "Dashboard API:",
-                    dashboard
-                );
 
                 setDashboardData(
                     dashboard
@@ -130,10 +126,6 @@ const SubjectAnalysis = () => {
                         );
 
 
-                console.log(
-                    "Semester Wise Subjects:",
-                    semesterWiseSubjects
-                );
 
 
                 setSubjects(

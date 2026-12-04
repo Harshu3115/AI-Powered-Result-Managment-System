@@ -10,10 +10,6 @@ const adminService = {
             "/admin/dashboard"
         );
 
-        console.log(
-            "Admin Dashboard Response:",
-            response.data
-        );
 
         return response.data;
     },

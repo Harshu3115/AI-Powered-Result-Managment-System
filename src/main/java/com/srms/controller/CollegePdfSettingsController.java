@@ -47,9 +47,7 @@ public class CollegePdfSettingsController {
                 settings.setPlace(request.getPlace());
                 settings.setFooterMotto(request.getFooterMotto());
 
-                settings.setLogoPath(request.getLogoPath());
-                settings.setStampPath(request.getStampPath());
-                settings.setSignaturePath(request.getSignaturePath());
+               
 
                 settings.setStampPosition(request.getStampPosition());
                 settings.setSignaturePosition(request.getSignaturePosition());

@@ -54,7 +54,6 @@ const TeacherDashboard = () => {
 
             const response = await teacherService.getDashboard();
 
-            console.log("Teacher Dashboard Response:", response);
 
             if (!response?.success) {
 

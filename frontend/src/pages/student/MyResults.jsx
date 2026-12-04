@@ -61,7 +61,6 @@ export default function MyResults() {
 
                 const response = await studentService.getProfile();
 
-                console.log("Profile API:", response);
 
                 if (response?.success) {
 
@@ -93,9 +92,7 @@ export default function MyResults() {
 
             const response = await studentService.getResults();
 
-            console.log("Results API:", response.data);
 
-            console.log("My Results API:", response);
 
             if (response?.success) {
 

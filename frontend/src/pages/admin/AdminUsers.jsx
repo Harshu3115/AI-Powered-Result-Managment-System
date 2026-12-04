@@ -146,7 +146,6 @@ const AdminUsers = () => {
             const response =
                 await adminStudentService.getAllStudents();
 
-            console.log("Students API:", response);
 
             const studentList =
                 Array.isArray(response?.data)

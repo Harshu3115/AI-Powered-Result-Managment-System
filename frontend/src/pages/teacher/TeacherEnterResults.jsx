@@ -54,10 +54,6 @@ const TeacherEnterResults = () => {
                 const response =
                     await teacherService.getDashboard();
 
-                console.log(
-                    "Teacher Dashboard:",
-                    response
-                );
 
                 if (response?.data) {
                     setDashboardData(response.data);
@@ -86,12 +82,7 @@ const TeacherEnterResults = () => {
                 const response =
                     await teacherService.getSubjects();
 
-                console.log(
-                    "Teacher Subjects:",
-                    response
-                );
 
-                console.table(response?.data);
 
                 const subjectData =
                     response?.data || [];
@@ -174,12 +165,10 @@ const TeacherEnterResults = () => {
                 const response =
                     await teacherService.getStudents();
 
-                console.log("Teacher Students API:", response);
 
                 const studentData =
                     response?.data || [];
 
-                console.table(studentData);
 
                 // Normalize selected semester
                 const selectedSemesterNormalized =
@@ -205,14 +194,6 @@ const TeacherEnterResults = () => {
                                 ""
                             );
 
-                        console.log(
-                            "Student:",
-                            student.studentName,
-                            "Semester:",
-                            studentSemester,
-                            "Semester ID:",
-                            studentSemesterId
-                        );
 
                         return (
                             studentSemester ===
@@ -220,10 +201,6 @@ const TeacherEnterResults = () => {
                         );
                     });
 
-                console.log(
-                    "Filtered Students:",
-                    semesterStudents
-                );
 
                 setStudents(
                     semesterStudents.map((student) => ({
@@ -565,10 +542,6 @@ const TeacherEnterResults = () => {
                     };
                 });
 
-            console.log(
-                "Saving Results:",
-                payload
-            );
 
             await teacherService.saveResults(
                 payload

@@ -317,19 +317,6 @@ const StudentTopbar = ({
 
 
 
-                console.log(
-
-
-
-                    "Student received notification:",
-
-
-
-                    newNotification
-
-
-
-                );
 
 
 
@@ -553,19 +540,6 @@ const StudentTopbar = ({
 
 
 
-            console.log(
-
-
-
-                "Notifications API:",
-
-
-
-                response
-
-
-
-            );
 
 
 

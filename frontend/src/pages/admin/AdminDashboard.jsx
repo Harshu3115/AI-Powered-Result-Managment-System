@@ -587,10 +587,6 @@ const AdminDashboard = () => {
                 const response =
                     await adminService.getDashboard();
 
-                console.log(
-                    "Admin Dashboard Response:",
-                    response
-                );
 
                 if (response?.success) {
                     setDashboard(response.data);

@@ -58,19 +58,11 @@ const AdminProfile = () => {
 
                 const response = await getAdminProfile();
 
-                console.log(
-                    "Admin Profile API Response:",
-                    response
-                );
 
                 if (response?.success) {
                     const data =
                         response?.data || {};
 
-                    console.log(
-                        "Admin Profile Data:",
-                        data
-                    );
 
                     setUser(data);
 
@@ -146,10 +138,6 @@ const AdminProfile = () => {
                     sessionStorage.getItem("user") || "{}"
                 );
 
-            console.log(
-                "Admin Profile User:",
-                storedUser
-            );
 
             setUser(storedUser);
 
@@ -209,25 +197,9 @@ const AdminProfile = () => {
                 email: email,
             });
 
-            console.log(
-                "========== ADMIN PROFILE UPDATE =========="
-            );
 
-            console.log(
-                "Request:",
-                {
-                    email: email,
-                }
-            );
 
-            console.log(
-                "Response:",
-                response
-            );
 
-            console.log(
-                "==========================================="
-            );
 
             if (response?.success) {
 
